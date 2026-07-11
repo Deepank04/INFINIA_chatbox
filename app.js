@@ -40,6 +40,8 @@ app.use(session({
 
 }));
 
+
+
 const flash = require('connect-flash');
 
 app.use(flash());
@@ -53,6 +55,10 @@ app.use((req,res,next)=>{
 
 });
 
+
+app.get("/", (req, res) => {
+    res.redirect("/user");
+});
 
 
 const userroute = require('./routes/userroute');
