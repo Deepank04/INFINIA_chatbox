@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const port = 3000;
+const PORT = process.env.PORT || 3000;
 const path = require('path');
 
 app.set("view engine","ejs");
@@ -35,13 +35,10 @@ app.use(session({
         cookie: {
           maxAge: 1000 * 60 * 60 * 24 * 30,// 30 day
         httpOnly: true,
-        secure: false
+        secure: process.env.NODE_ENV === "production"
     }
 
 }));
-// app.get('/',(req,res)=>{
-//     res.render("test");
-// })
 
 const flash = require('connect-flash');
 
@@ -348,7 +345,7 @@ socket.on("send-message", async (data) => {
 
 });
 
-server.listen(3000, () => {
+server.listen(PORT, () => {
     console.log("Server Started");
 });
 

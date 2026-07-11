@@ -6,9 +6,10 @@
   "author": "",
   "type": "commonjs",
   "main": "app.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+"scripts": {
+  "start": "node app.js",
+  "dev": "nodemon app.js"
+},
   "dependencies": {
     "bcrypt": "^6.0.0",
     "connect-flash": "^0.1.1",
