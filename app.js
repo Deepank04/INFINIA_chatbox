@@ -24,6 +24,8 @@ const MongoStore = require("connect-mongo").default;
 
 
 //for session use for different states and cookies 
+app.set("trust proxy", 1);
+
 app.use(session({
     secret:process.env.SESSION_KEY,
     resave: false,

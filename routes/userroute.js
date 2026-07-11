@@ -98,7 +98,7 @@ route.get("/logout", (req, res) => {
 });
 
 
-route.get("/search-user", async (req, res) => {
+route.get("/search-user",isLogged, async (req, res) => {
 
     try {
 
@@ -120,7 +120,7 @@ route.get("/search-user", async (req, res) => {
 
 });
 
-route.get('/profilepic/:id',async (req,res)=>{
+route.get('/profilepic/:id',isLogged,async (req,res)=>{
     let user = await usermodel.findById(req.params.id);
 
     res.render("indexpages/profilepic",{user});
@@ -130,7 +130,7 @@ route.get('/profilepic/:id',async (req,res)=>{
 
 const upload = require("../config/multer");
 
-route.post("/profilepic/upload/:id",upload.single("profilePic"),async (req, res) => {
+route.post("/profilepic/upload/:id",isLogged,upload.single("profilePic"),async (req, res) => {
 
         if (!req.file) {
             return res.send("Please select an image.");

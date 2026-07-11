@@ -8,7 +8,7 @@ const jwt = require('jsonwebtoken');
 
 const isLogged = require('../controller/middleware');
 
-route.get('/profile',async (req,res)=>{
+route.get('/profile',isLogged ,async (req,res)=>{
   let user = await usermodel.findById(req.session.userid);
   if(!user){
     return res.send("user not found");
