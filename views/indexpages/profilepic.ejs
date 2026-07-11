@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Profile Picture</title>
+
+    <link rel="stylesheet" href="/stylesheets/indexpages/profilepic.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="top-section">
+
+        <a href="/index/chats" class="back-btn">
+            <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <h2>Profile Picture</h2>
+        <p>Upload your profile photo</p>
+
+    </div>
+
+    <div class="card">
+
+        <div class="profile-image">
+
+            <% if(!user.profilePic){ %>
+
+                <h3><%= user.username[0].toUpperCase() %></h3>
+
+            <% } else { %>
+
+                <img
+                    src="data:<%= user.imageType %>;base64,<%= user.profilePic %>"
+                    alt="Profile">
+
+            <% } %>
+
+        </div>
+
+        <form action="/user/profilepic/upload/<%= user.id %>"
+              method="post"
+              enctype="multipart/form-data">
+
+            <label for="profilePic" class="choose-btn">
+                <i class="fa-solid fa-image"></i>
+                Choose Image
+            </label>
+
+            <input
+                type="file"
+                id="profilePic"
+                name="profilePic"
+                accept="image/*"
+                required>
+
+            <button type="submit" class="upload-btn">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+                Upload
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

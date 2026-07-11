@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat</title>
+  <link rel="stylesheet" href="/stylesheets/indexpages/chat-message.css">
+    
+</head>
+<body>
+
+<div class="chat-container">
+
+<div class="chat-header">
+    <a href="/index/chats" class="back-btn">
+        <i class="fa-solid fa-arrow-left">←</i>
+    </a>
+        <div class="profile-image">
+            <% if(!otherUser.profilePic){ %>
+                <h3><%= otherUser.username[0].toUpperCase() %></h3>
+            <% } else{ %>
+          <img
+    src="data:<%= otherUser.imageType %>;base64,<%= otherUser.profilePic %>"
+    alt="Profile">
+            <% } %>
+            
+        </div>
+
+    <!-- <div class="user-info">
+        <h3><%= otherUser.username %></h3>
+        <small>Online</small>
+    </div> -->
+<small id="status">
+    <%= otherUser.online ? "🟢 Online" : "⚫ Offline" %>
+</small>
+
+</div>
+
+    <div class="chat-body" id="chatBody">
+
+        <% if(messages.length === 0){ %>
+
+            <div class="empty-chat">
+                <h3>No conversation yet</h3>
+            </div>
+
+        <% } else { %>
+
+<% messages.forEach(msg=>{ %>
+
+<div
+class="message <%= String(msg.sender._id) === String(myId) ? 'sent' : 'received' %>"
+data-id="<%= msg._id %>"
+data-sender="<%= msg.sender._id %>">
+
+    <p><%= msg.message %></p>
+
+    <% if (String(msg.sender._id) === String(myId)) { %>
+
+        <span class="status">
+
+            <% if (msg.seen) { %>
+                ✓✓
+            <% } else if (msg.delivered) { %>
+                ✓
+            <% } %>
+
+        </span>
+
+    <% } %>
+
+</div>
+
+<% }) %>
+
+        <% } %>
+
+    </div>
+
+<form id="chatForm" class="chat-input">
+
+    <input
+       id="message"
+        type="text"
+        name="message"
+        placeholder="Type a message..."
+        required
+    >
+
+    <button type="submit">
+        Send
+    </button>
+
+</form>
+
+</div>
+
+
+
+
+
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+
+
+
+<script>
+const socket = io();
+
+const myId = "<%= myId %>";
+const receiverId = "<%= otherUser._id %>";
+
+const chatBody = document.getElementById("chatBody");
+
+function scrollToBottom() {
+    chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+const status = document.getElementById("status");
+const input = document.getElementById("message");
+
+// Join personal room
+socket.emit("join", myId);
+
+
+// Mark old unread messages as seen
+socket.emit("mark-chat-seen", {
+
+    sender: receiverId,
+
+    receiver: myId
+
+});
+
+// ==============================
+// Receive Messages
+// ==============================
+socket.on("receive-message", (msg) => {
+
+    const existing = document.querySelector(
+        `[data-id="${msg._id}"]`
+    );
+
+
+    // prevent duplicate message
+    if(existing) return;
+
+
+
+    const empty = document.querySelector(".empty-chat");
+
+    if(empty){
+        empty.remove();
+    }
+
+
+
+    const div=document.createElement("div");
+
+
+    div.dataset.id=msg._id;
+
+
+    div.dataset.sender=String(msg.sender);
+
+
+
+    if(String(msg.sender)===myId){
+
+
+        div.className="message sent";
+
+
+        div.innerHTML=`
+
+        <p>${msg.message}</p>
+
+        <span class="status">✓</span>
+
+        `;
+
+
+    }
+    else{
+
+
+        div.className="message received";
+
+
+        div.innerHTML=`
+
+        <p>${msg.message}</p>
+
+        `;
+
+
+        socket.emit(
+            "message-delivered",
+            msg._id
+        );
+
+
+        if(!document.hidden){
+
+            socket.emit(
+                "message-seen",
+                msg._id
+            );
+
+        }
+
+
+    }
+
+    chatBody.appendChild(div);
+
+
+scrollToBottom();
+
+});
+
+// ==============================
+// Send Message
+// ==============================
+document.getElementById("chatForm").addEventListener("submit", (e) => {
+
+    e.preventDefault();
+
+    const text = input.value.trim();
+
+    if (!text) return;
+
+    socket.emit("send-message", {
+        sender: myId,
+        receiver: receiverId,
+        message: text
+    });
+
+    // Stop typing after sending
+    socket.emit("stop-typing", {
+        sender: myId,
+        receiver: receiverId
+    });
+
+    input.value = "";
+    input.focus();
+
+});
+// ==============================
+// Delivered message
+// ==============================
+socket.on("message-delivered", (messageId) => {
+
+    const message = document.querySelector(`[data-id="${messageId}"]`);
+
+    if (!message) return;
+
+    // Only update my own messages
+    if (message.classList.contains("sent")) {
+
+        const status = message.querySelector(".status");
+
+        if (status) {
+            status.textContent = "✓";
+        }
+
+    }
+
+});
+// ==============================
+// Listen for Seen
+// ==============================
+socket.on("message-seen", (messageId) => {
+
+    const message = document.querySelector(`[data-id="${messageId}"]`);
+
+    if (!message) return;
+
+    if (!message.classList.contains("sent")) return;
+
+    const status = message.querySelector(".status");
+
+    if (status) {
+        status.textContent = "✓✓";
+    }
+
+});
+
+// ==============================
+// Typing Indicator
+// ==============================
+input.addEventListener("focus", () => {
+
+    socket.emit("typing", {
+        sender: myId,
+        receiver: receiverId
+    });
+
+});
+
+input.addEventListener("blur", () => {
+
+    socket.emit("stop-typing", {
+        sender: myId,
+        receiver: receiverId
+    });
+
+});
+
+// ==============================
+// Typing Events
+// ==============================
+socket.on("user-typing", (data) => {
+
+    if (data.sender === receiverId) {
+        status.textContent = "Typing...";
+    }
+
+});
+
+socket.on("user-stop-typing", (data) => {
+
+    if (data.sender === receiverId) {
+        status.textContent = "🟢 Online";
+    }
+
+});
+
+// ==============================
+// Online / Offline Status
+// ==============================
+socket.on("user-online", (userId) => {
+
+    if (userId === receiverId) {
+        status.textContent = "🟢 Online";
+    }
+
+});
+
+socket.on("user-offline", (userId) => {
+
+    if (userId === receiverId) {
+        status.textContent = "⚫ Offline";
+    }
+
+});
+
+// ==============================
+// Mark messages as seen when
+// the user returns to this tab
+// ==============================
+document.addEventListener("visibilitychange", () => {
+
+    if (!document.hidden) {
+
+        document.querySelectorAll(".message.received").forEach(msg => {
+
+            socket.emit("message-seen", msg.dataset.id);
+
+        });
+
+    }
+
+});
+
+
+// Scroll to the latest message when the page loads
+document.addEventListener("DOMContentLoaded", () => {
+    scrollToBottom();
+    chatBody.style.visibility = "visible";
+});
+</script>
+
+
+
+</body>
+</html>

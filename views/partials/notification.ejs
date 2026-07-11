@@ -1,0 +1,41 @@
+<link rel="stylesheet"  href="/stylesheets/notification.css">
+
+<div class="toast-wrapper">
+
+<% if(success.length){ %>
+
+<div class="toast success">
+    <i class="ri-checkbox-circle-fill"></i>
+    <span><%= success %></span>
+</div>
+
+<% } %>
+
+<% if(error.length){ %>
+
+<div class="toast error">
+    <i class="ri-close-circle-fill"></i>
+    <span><%= error %></span>
+</div>
+
+<% } %>
+
+</div>
+
+<script>
+
+
+setTimeout(()=>{
+
+const toast=document.querySelector(".toast");
+
+if(toast){
+
+toast.remove();
+
+}
+
+},3000);
+
+
+</script>

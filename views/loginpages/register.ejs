@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="/stylesheets/loginpage/register.css">
+</head>
+<body>
+
+
+  
+<div class="container">
+<div class="login-title">
+    <h2>Register Here</h2>
+</div>
+    <div class="left">
+       
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+    </div>
+
+    <div class="right">
+
+        <div class="card">
+  <form action="/user/register" method="post">
+<input type="text" placeholder="username" name="username">
+<input type="text" placeholder="fullname" name="fullname">
+<input type="number" placeholder="age" name="age">
+<input type="tel" placeholder="phone Number" name="phone">
+<input type="email" placeholder="email" name="email">
+<input type="password" placeholder="Password" name="password">
+<button type="submit">Create Account</button>
+</form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const inputs = document.querySelectorAll("input");
+
+inputs.forEach(input=>{
+
+    input.addEventListener("focus",()=>{
+
+        input.parentElement.classList.add("focus");
+
+    });
+
+    input.addEventListener("blur",()=>{
+
+        if(input.value===""){
+
+            input.parentElement.classList.remove("focus");
+
+        }
+
+    });
+
+});
+
+
+const card=document.querySelector(".card");
+
+window.addEventListener("mousemove",(e)=>{
+
+    const x=(window.innerWidth/2-e.pageX)/45;
+    const y=(window.innerHeight/2-e.pageY)/45;
+
+    card.style.transform=`rotateY(${x}deg) rotateX(${-y}deg)`;
+
+});
+
+window.addEventListener("mouseleave",()=>{
+
+    card.style.transform="rotateY(0deg) rotateX(0deg)";
+
+});
+</script>
+
+<%- include("../partials/notification") %>
+</body>
+</html>

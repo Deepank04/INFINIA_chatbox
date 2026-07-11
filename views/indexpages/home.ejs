@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    
+      <link rel="stylesheet" href="/stylesheets/indexpages/home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="profile-container">
+
+    <!-- Header -->
+<div class="profile-header">
+
+    <div class="logout-box">
+        <a href="/user/logout" class="logout-btn">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        </a>
+    </div>
+
+    <h1 class="brand">INFINIA</h1>
+
+    <button class="setting-btn">
+        <i class="fa-solid fa-gear"></i>
+    </button>
+
+</div>
+
+    <!-- White Section -->
+    <div class="profile-body">
+
+        <!-- Profile Image -->
+        <div class="profile-image" onclick="window.location='/user/profilepic/<%= user.id %>'">
+            <% if(!user.profilePic){ %>
+                <h3><%= user.username[0].toUpperCase() %></h3>
+            <% } else{ %>
+          <img
+    src="data:<%= user.imageType %>;base64,<%= user.profilePic %>"
+    alt="Profile">
+            <% } %>
+            
+        </div>
+
+        <!-- Username -->
+        <h2><%= user.username %></h2>
+
+        <p>@<%= user.username %></p>
+
+        <!-- Followers -->
+        <div class="follow-section">
+
+            <div>
+               
+                <span>Followers</span>
+            </div>
+
+            <div>
+                
+                <span>Following</span>
+            </div>
+
+        </div>
+
+        <!-- Bio -->
+        <div class="bio-box">
+            <h3>Bio</h3>
+          
+        </div>
+
+        <!-- Stats -->
+        <div class="stats">
+
+            <div class="card">
+                <i class="fa-solid fa-eye"></i>
+                <h2><%= user.views %></h2>
+                <span>Views</span>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-coins"></i>
+      
+                <span>Coins</span>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-message"></i>
+          
+                <span>Posts</span>
+            </div>
+
+            <div class="card">
+                <i class="fa-solid fa-heart"></i>
+          
+                <span>Likes</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div>
+    <nav class="bottom-nav">
+
+        <a href="/index/chats" class="active">
+            <i class="fa-solid fa-comments"></i>
+            <span>Chats</span>
+        </a>
+
+        <a href="/user/status">
+            <i class="fa-solid fa-users"></i>
+            <span>Status</span>
+        </a>
+
+        <a href="/index/profile">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</div>
+<%- include("../partials/notification") %>
+</body>
+</html>

@@ -1,0 +1,429 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef4ff;
+    display:flex;
+    justify-content:center;
+    min-height:100vh;
+}
+
+.container{
+    width:100%;
+    max-width:430px;
+    min-height:100vh;
+    background:#fff;
+    position:relative;
+    overflow:hidden;
+}
+
+/* ================= HEADER ================= */
+
+.header{
+    height:70px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:0 20px;
+
+    background:#ffffff;
+    border-bottom:1px solid #e9eef5;
+}
+
+.brand{
+    font-family:'Montserrat',sans-serif;
+    font-size:30px;
+    font-weight:300;
+
+    letter-spacing:8px;
+    text-transform:uppercase;
+
+    color:#19aeae;
+
+    user-select:none;
+}
+
+.icons{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:12px;
+
+    background:#f5f7fb;
+
+    cursor:pointer;
+    transition:.25s;
+}
+
+.icons i{
+    color:#19aeae;
+    font-size:18px;
+}
+
+.icons:hover{
+    background:#19aeae;
+}
+
+.icons:hover i{
+    color:#fff;
+}
+.icons{
+    display:flex;
+    gap:20px;
+}
+
+.icons i{
+    font-size:21px;
+    cursor:pointer;
+}
+
+/*============search======*/
+
+.search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:12px 15px;
+    padding:10px 14px;
+    background:#f3f4f6;
+    border-radius:30px;
+}
+
+.search-box i{
+    color:#6b7280;
+    font-size:15px;
+}
+
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:15px;
+    color:#111827;
+}
+
+.search-box input::placeholder{
+    color:#9ca3af;
+}
+
+/* Search Results */
+
+.search-container{
+    position:relative;
+    margin:12px 15px;
+}
+
+#searchResults{
+
+    position:absolute;
+    
+    left:0;
+    width:100%;
+
+    max-height:320px;
+    overflow-y:auto;
+
+    background:#fff;
+    border-radius:12px;
+
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+
+    z-index:999;
+
+    display:none;
+}
+
+.search-user{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:12px 16px;
+    cursor:pointer;
+    transition:.25s;
+    border-bottom:1px solid #ececec;
+}
+
+.search-user:last-child{
+    border-bottom:none;
+}
+
+.search-user:hover{
+    background:#f3f7ff;
+}
+
+.search-user img{
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #2563eb;
+}
+
+.search-user-info{
+    flex:1;
+}
+
+.search-user-info h4{
+    margin:0;
+    font-size:16px;
+    color:#222;
+    font-weight:600;
+}
+
+.search-user-info p{
+    margin-top:3px;
+    font-size:13px;
+    color:#777;
+}
+
+.search-user i{
+    color:#2563eb;
+    font-size:18px;
+}
+
+
+
+/* ================= TABS ================= */
+
+.tabs{
+    display:flex;
+    justify-content:space-evenly;
+    padding:18px 15px;
+}
+
+.tabs button{
+    border:none;
+    outline:none;
+    background:#dbeafe;
+    color:#2fb3d4;
+    padding:10px 22px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:500;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.tabs button.active{
+    background:#24a4b2;
+    color:#fff;
+}
+
+.tabs button:hover{
+    background:#2197ac;
+    color:#fff;
+}
+
+/* ================= CHAT LIST ================= */
+
+.chat-list{
+    padding:0 15px 90px;
+}
+
+.chat-card{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    padding:15px;
+    border-radius:18px;
+    margin-bottom:14px;
+    box-shadow:0 5px 18px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.chat-card:hover{
+    transform:translateY(-2px);
+}
+
+.avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #1f9fb2;
+}
+
+.chat-info{
+    flex:1;
+    margin-left:15px;
+}
+
+.chat-info h3{
+    color:#222;
+    font-size:17px;
+    margin-bottom:4px;
+}
+
+.chat-info p{
+    color:#777;
+    font-size:14px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.chat-right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:8px;
+}
+
+.chat-right span{
+    font-size:12px;
+    color:#888;
+}
+
+.badge{
+    min-width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#1999bc;
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:11px;
+    font-weight:600;
+    padding:0 6px;
+}
+
+/* ================= EMPTY ================= */
+
+.empty-chat{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    margin-top:120px;
+}
+
+.empty-chat i{
+    font-size:75px;
+    color:#25acd5;
+    margin-bottom:18px;
+}
+
+.empty-chat h2{
+    margin-bottom:8px;
+    color:#222;
+}
+
+.empty-chat p{
+    color:#666;
+    width:240px;
+    line-height:22px;
+}
+
+/* ================= BOTTOM NAV ================= */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    max-width:430px;
+    height:70px;
+    background:#fff;
+    border-top:1px solid #ddd;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    box-shadow:0 -5px 20px rgba(0,0,0,.08);
+}
+
+.bottom-nav a{
+    text-decoration:none;
+    color:#888;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:5px;
+    font-size:13px;
+    transition:.3s;
+}
+
+.bottom-nav a i{
+    font-size:22px;
+}
+
+.bottom-nav a.active{
+    color:#26bde3;
+}
+
+.bottom-nav a:hover{
+    color:#1190a3;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:430px){
+
+    body{
+        background:#fff;
+    }
+
+    .container{
+        max-width:100%;
+    }
+
+    .header{
+        border-radius:0 0 30px 30px;
+    }
+
+}
+
+/* Chat Avatar */
+.profile-image{
+    width:55px;
+    height:55px;
+    min-width:55px;
+    min-height:55px;
+
+    border-radius:50%;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(135deg,#19aeae,#24cfc9);
+
+    color:#fff;
+    font-size:22px;
+    font-weight:600;
+
+    border:2px solid #fff;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+
+    cursor:pointer;
+    flex-shrink:0;
+}
+
+.profile-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+
+.profile-image h3{
+    margin:0;
+    color:#fff;
+    font-size:22px;
+    font-weight:700;
+    text-transform:uppercase;
+    line-height:1;
+    user-select:none;
+}

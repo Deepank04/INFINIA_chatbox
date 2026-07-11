@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chats</title>
+
+    <link rel="stylesheet" href="/stylesheets/indexpages/chats.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+<header class="header">
+
+    <div class="brand">
+        INFINIA
+    </div>
+
+    <div class="icons">
+        <i class="fa-solid fa-pen-to-square"></i>
+    </div>
+
+</header>
+
+<!-- Search -->
+
+<div class="search-box">
+
+    <i class="fa-solid fa-magnifying-glass"></i>
+
+    <input
+        type="text"
+        placeholder="Search..."
+        id="searchUser"
+    >
+
+</div>
+<div id="searchResults"></div>
+    <!-- Tabs -->
+
+    <div class="tabs">
+
+        <button class="active">All</button>
+
+        <button>Unread</button>
+
+        <button>Community</button>
+
+    </div>
+
+    <!-- Chat List -->
+
+    <div class="chat-list">
+
+        <% if(chatList.length === 0){ %>
+
+        <div class="empty-chat">
+
+            <i class="fa-solid fa-comments"></i>
+
+            <h2>No Chats Yet</h2>
+
+            <p>Start chatting with your friends.</p>
+
+        </div>
+
+        <% } else { %>
+
+            <% chatList.forEach(chat=>{ %>
+
+<div
+    class="chat-card"
+    data-user="<%= chat.user._id %>"
+    onclick="window.location='/message/chat/<%= chat.user._id %>'"
+>
+
+        <div class="profile-image" >
+            <% if(!chat.user.profilePic){ %>
+                <h3><%= chat.user.username[0].toUpperCase() %></h3>
+            <% } else{ %>
+          <img src="data:<%= chat.user.imageType %>;base64,<%= chat.user.profilePic %>" alt="Profile">
+            <% } %>
+            
+        </div>
+
+                <div class="chat-info">
+
+                    <h3><%= chat.user.username %></h3>
+
+                <p class="last-message">
+                  <%= chat.lastMessage %>
+                  </p>
+
+                </div>
+
+                <div class="chat-right">
+
+                    <span>
+
+                        <%= new Date(chat.time).toLocaleTimeString([],{
+
+                        hour:'2-digit',
+
+                        minute:'2-digit'
+
+                        }) %>
+
+                    </span>
+
+<% if(chat.unreadCount > 0){ %>
+    <div class="badge"><%= chat.unreadCount %></div>
+<% } %>
+
+                </div>
+
+            </div>
+
+            <% }) %>
+
+        <% } %>
+
+    </div>
+
+    <!-- Bottom Navigation -->
+
+    <nav class="bottom-nav">
+
+        <a href="/index/chats" class="active">
+            <i class="fa-solid fa-comments"></i>
+            <span>Chats</span>
+        </a>
+
+        <a href="/user/status">
+            <i class="fa-solid fa-users"></i>
+            <span>Status</span>
+        </a>
+
+        <a href="/index/profile">
+            <i class="fa-solid fa-user"></i>
+            <span>Profile</span>
+        </a>
+
+    </nav>
+
+</div>
+
+
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+
+const searchInput = document.getElementById("searchUser");
+const results = document.getElementById("searchResults");
+
+searchInput.addEventListener("input", async () => {
+
+    const keyword = searchInput.value.trim();
+
+    if(keyword === ""){
+
+        results.innerHTML = "";
+        return;
+
+    }
+
+    const response = await fetch(`/user/search-user?search=${encodeURIComponent(keyword)}`);
+
+    const users = await response.json();
+
+results.innerHTML = "";
+
+if (users.length === 0) {
+    results.style.display = "none";
+    return;
+}
+
+results.style.display = "block";
+
+
+users.forEach(user => {
+   const imageSrc = user.profilePic
+        ? `data:${user.imageType};base64,${user.profilePic}`
+        : "/images/default.png";
+    results.innerHTML += `
+        <div class="search-user" onclick="openChat('${user._id}')">
+
+            <img src="${imageSrc}">
+
+
+            <div class="search-user-info">
+                <h4>${user.fullname}</h4>
+                <p>@${user.username}</p>
+            </div>
+
+            <i class="fa-solid fa-chevron-right"></i>
+
+        </div>
+    `;
+
+});
+
+});
+
+function openChat(userId){
+
+    window.location.href = "/message/chat/" + userId;
+
+}
+
+</script>
+
+<script>
+document.querySelectorAll(".chat-card").forEach(item => {
+    item.addEventListener("click", function () {
+
+        const badge = this.querySelector(".badge");
+
+        if (badge) {
+            badge.remove();
+        }
+
+    });
+});
+</script>
+
+<script>
+const socket = io();
+
+const myId = "<%= user.id %>";
+
+socket.emit("join", myId);
+
+document.querySelectorAll(".chat-card").forEach(card => {
+
+    const msg = card.querySelector(".last-message");
+
+    card.dataset.lastMessage = msg.textContent.trim();
+
+});
+
+
+socket.on("user-typing", (data) => {
+
+    // Don't show typing for yourself
+    if (data.sender === myId) return;
+
+    const card = document.querySelector(
+        `.chat-card[data-user="${data.sender}"]`
+    );
+
+    if (!card) return;
+
+    const last = card.querySelector(".last-message");
+
+    // Save the current message only once
+    if (!card.dataset.isTyping) {
+        card.dataset.lastMessage = last.textContent.trim();
+    }
+
+    card.dataset.isTyping = "true";
+
+    last.textContent = "Typing...";
+    last.style.color = "#25D366";
+    last.style.fontStyle = "italic";
+
+});
+
+
+socket.on("user-stop-typing", (data) => {
+
+    const card = document.querySelector(
+        `.chat-card[data-user="${data.sender}"]`
+    );
+
+    if (!card) return;
+
+    const last = card.querySelector(".last-message");
+
+    last.textContent = card.dataset.lastMessage;
+    last.style.color = "";
+    last.style.fontStyle = "";
+
+    delete card.dataset.isTyping;
+
+});
+
+
+socket.on("receive-message", (msg) => {
+
+    const otherUserId =
+        msg.sender.toString() === myId
+            ? msg.receiver.toString()
+            : msg.sender.toString();
+
+    const card = document.querySelector(
+        `.chat-card[data-user="${otherUserId}"]`
+    );
+
+
+
+    if (!card) return;
+
+    const last = card.querySelector(".last-message");
+    last.textContent = msg.message;
+    card.dataset.lastMessage = msg.message;
+    
+last.style.color = "";
+last.style.fontStyle = "";
+
+delete card.dataset.isTyping;
+
+
+
+    if (msg.sender.toString() !== myId) {
+
+        let badge = card.querySelector(".badge");
+
+        if (badge) {
+
+            badge.textContent = Number(badge.textContent) + 1;
+
+        } else {
+
+            badge = document.createElement("div");
+            badge.className = "badge";
+            badge.textContent = "1";
+
+            card.querySelector(".chat-right").appendChild(badge);
+        }
+
+    }
+    // ----------- END -----------
+
+    const chatList = document.querySelector(".chat-list");
+    chatList.prepend(card);
+
+});
+</script>
+
+<%- include("../partials/notification") %>
+</body>
+</html>
