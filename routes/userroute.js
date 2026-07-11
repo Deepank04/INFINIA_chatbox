@@ -6,7 +6,7 @@ const bcrypt = require('bcrypt');
 const cookieparser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 
-
+const isLogged = require('../controller/middleware');
 route.get('/register',(req,res)=>{
   res.render("loginpages/register");
 })
