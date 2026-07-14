@@ -55,14 +55,13 @@ body{
 =========================== */
 
 .profile-logo{
-
     margin-top:22px;
 
     font-family:'Montserrat',sans-serif;
     font-size:30px;
-    font-weight:300;
+    font-weight:700;
 
-    letter-spacing:8px;
+    letter-spacing:5px;
     text-transform:uppercase;
 
     color:#fff;

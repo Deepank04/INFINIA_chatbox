@@ -57,19 +57,12 @@ body{
 
 
 .brand{
-
     font-family:'Montserrat',sans-serif;
-
     font-size:24px;
-
-    letter-spacing:6px;
-
-    font-weight:300;
-
+    letter-spacing:4px;   /* slightly reduced for readability */
+    font-weight:700;      /* Bold */
     color:#19aeae;
-
     user-select:none;
-
 }
 
 
@@ -156,104 +149,84 @@ body{
 
 /* ================= BOTTOM NAV ================= */
 
+
+
+/* ================= BOTTOM NAV ================= */
+
+/* ================= BOTTOM NAV ================= */
+
 .bottom-nav{
+    position: sticky;
+    bottom: 0;
 
-    height:65px;
+    width: 100%;
+    max-width: 430px;
+    margin: 0 auto;
 
-    flex-shrink:0;
+    height: 72px;
 
-    width:100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
 
-    background:#fff;
+    background: #fff;
+    border-top: 1px solid #e5e5e5;
 
-    border-top:1px solid #ddd;
+    box-shadow: 0 -4px 12px rgba(0,0,0,.08);
 
-    display:flex;
-
-    flex-direction:row;
-
-    align-items:center;
-
-    justify-content:space-around;
-
-    box-shadow:0 -5px 15px rgba(0,0,0,.08);
-
+    flex-shrink: 0;
+    z-index: 100;
 }
-
-
 
 .nav-btn{
+    flex: 1;
+    height: 100%;
 
-    flex:1;
+    border: none;
+    background: transparent;
 
-    height:100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 
-    border:none;
+    gap: 4px;
 
-    background:none;
+    color: #888;
+    cursor: pointer;
 
-    display:flex;
-
-    flex-direction:column;
-
-    justify-content:center;
-
-    align-items:center;
-
-    gap:4px;
-
-    color:#888;
-
-    cursor:pointer;
-
-    font-size:13px;
-
-    transition:.25s;
-
+    transition: .25s ease;
 }
-
-
 
 .nav-btn i{
-
-    font-size:24px;
-
-    transition:.25s;
-
+    font-size: 22px;
+    transition: .25s ease;
 }
 
+.nav-btn span{
+    font-size: 12px;
+    font-weight: 500;
+}
 
-
+/* Active */
 .nav-btn.active{
-
-    color:#24bde3;
-
+    color: #24bde3;
 }
 
-
-
+/* Previous hover effect */
 .nav-btn:hover{
-
-    color:#1190a3;
-
-    transform:translateY(-3px);
-
+    color: #1190a3;
+    transform: translateY(-3px);
 }
-
-
 
 .nav-btn:hover i{
-
-    transform:scale(1.15);
-
+    transform: scale(1.15);
 }
 
+/* Previous click effect */
 
-
-.nav-btn:active{
-
-    transform:scale(.92);
-
+.nav-btn.active i{
+    transform: scale(1.08);
 }
 
 .status-modal{
