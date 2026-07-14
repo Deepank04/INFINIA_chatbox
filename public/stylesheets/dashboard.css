@@ -1,35 +1,19 @@
 body{
-
     margin:0;
-
     font-family:'Montserrat',sans-serif;
-
-    height:100vh;
-
+    min-height:100dvh;
     overflow:hidden;
-
 }
-
-
 
 .dashboard{
-
     width:100%;
-
     max-width:430px;
-
-    height:100vh;
-
+    min-height:100dvh;
     margin:auto;
-
     display:flex;
-
     flex-direction:column;
-
     background:#fff;
-
 }
-
 
 
 /* ================= HEADER ================= */
@@ -120,11 +104,11 @@ body{
 /* ================= MAIN CONTENT ================= */
 
 #main-content{
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
 
-    flex:1;
-
-    overflow:hidden;
-
+    padding-bottom: 72px;
 }
 
 
@@ -156,26 +140,24 @@ body{
 /* ================= BOTTOM NAV ================= */
 
 .bottom-nav{
-    position: sticky;
+    position: fixed;
     bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
 
     width: 100%;
     max-width: 430px;
-    margin: 0 auto;
-
     height: 72px;
 
     display: flex;
-    align-items: center;
     justify-content: space-around;
+    align-items: center;
 
     background: #fff;
     border-top: 1px solid #e5e5e5;
-
     box-shadow: 0 -4px 12px rgba(0,0,0,.08);
 
-    flex-shrink: 0;
-    z-index: 100;
+    z-index: 999;
 }
 
 .nav-btn{
