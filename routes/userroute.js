@@ -60,13 +60,13 @@ let user = await usermodel.findOne({email:email});
        
 if (!user) {
     req.flash("error","Invalid user");
-    res.redirect("/message/dashboard");
+    return res.redirect("/message/dashboard");
 }
    
     const ismatch = await bcrypt.compare(password,user.password);
     if(!ismatch){
      req.flash("error","Invalid Password");
-      res.redirect("/message/dashboard");
+    return res.redirect("/message/dashboard");
     }
  
   
