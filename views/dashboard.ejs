@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>INFINIA</title>
+
+    <link rel="stylesheet" href="/stylesheets/indexpages/chats.css">
+
+    <link rel="stylesheet" href="/stylesheets/indexpages/home.css">
+
+    <link rel="stylesheet" href="/stylesheets/statuspages/status.css">
+
+    <link rel="stylesheet" href="/stylesheets/statuspages/statusupdate.css">
+
+    <link rel="stylesheet" href="/stylesheets/statuspages/statusview.css">
+
+     <link rel="stylesheet" href="/stylesheets/indexpages/chat-message.css">
+  
+  
+    <link rel="stylesheet" href="/stylesheets/dashboard.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+
+<body>
+
+<div class="dashboard">
+
+    <div id="main-content">
+
+<div id="chat-section" class="page">
+
+    <!-- Chat List -->
+    <div id="chatListPage">
+        <%- include("indexpages/chats") %>
+    </div>
+
+    <!-- Chat Box -->
+    <div id="chatBoxPage" style="display:none">
+
+        <!-- Chat content will load here -->
+
+    </div>
+
+</div>
+
+        <div id="status-section" class="page">
+             <%- include("statuspages/status") %>
+        </div>
+
+        <div id="profile-section" class="page">
+             <%- include("indexpages/home") %>
+        </div>
+
+    </div>
+
+<div class="bottom-nav">
+
+    <button class="nav-btn active" id="chatBtn">
+
+        <i class="fa-solid fa-comments"></i>
+
+        <span>Chats</span>
+
+    </button>
+
+
+
+    <button class="nav-btn" id="statusBtn">
+
+        <i class="fa-solid fa-users"></i>
+
+        <span>Status</span>
+
+    </button>
+
+
+
+    <button class="nav-btn" id="profileBtn">
+
+        <i class="fa-solid fa-user"></i>
+
+        <span>Profile</span>
+
+    </button>
+
+    
+
+</div>
+
+</div>
+
+
+
+<%- include("statuspages/statusupdate") %>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+// const socket = io();
+
+socket.emit("join", "<%= user._id %>");
+</script>
+
+<script>
+const fileInput = document.getElementById("statusImage");
+const preview = document.getElementById("previewImage");
+
+fileInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file) {
+
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+
+    }
+
+});
+</script>
+
+<script>
+const pages = document.querySelectorAll(".page");
+const buttons = document.querySelectorAll(".nav-btn");
+
+
+function showPage(pageId, btn){
+
+    pages.forEach(page=>{
+        page.classList.remove("active");
+    });
+
+
+    buttons.forEach(button=>{
+        button.classList.remove("active");
+    });
+
+
+    document.getElementById(pageId).classList.add("active");
+
+    btn.classList.add("active");
+
+
+    // save current page
+    localStorage.setItem("activePage", pageId);
+
+}
+
+
+// Chat button
+document.getElementById("chatBtn").addEventListener("click", function(){
+
+    showPage("chat-section", this);
+
+});
+
+
+// Status button
+document.getElementById("statusBtn").addEventListener("click", function(){
+
+    showPage("status-section", this);
+
+});
+
+
+// Profile button
+document.getElementById("profileBtn").addEventListener("click", function(){
+
+    showPage("profile-section", this);
+
+});
+
+
+
+// Restore page after refresh
+const savedPage = localStorage.getItem("activePage");
+
+
+if(savedPage){
+
+    pages.forEach(page=>{
+        page.classList.remove("active");
+    });
+
+
+    buttons.forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+
+    document.getElementById(savedPage).classList.add("active");
+
+
+    if(savedPage === "chat-section"){
+        document.getElementById("chatBtn").classList.add("active");
+    }
+
+    else if(savedPage === "status-section"){
+        document.getElementById("statusBtn").classList.add("active");
+    }
+
+    else if(savedPage === "profile-section"){
+        document.getElementById("profileBtn").classList.add("active");
+    }
+
+}
+else{
+
+    // default
+    document.getElementById("chat-section").classList.add("active");
+    document.getElementById("chatBtn").classList.add("active");
+
+}
+
+</script>
+
+<script>
+function closeChat(){
+
+    document.getElementById("chatBoxPage").style.display = "none";
+    document.getElementById("chatListPage").style.display = "block";
+    document.getElementById("chatBoxPage").innerHTML = "";
+
+}
+</script>
+
+
+</body>
+
+</html>

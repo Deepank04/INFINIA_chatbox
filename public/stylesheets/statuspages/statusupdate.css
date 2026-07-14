@@ -1,0 +1,282 @@
+/* ================= STATUS MODAL ================= */
+
+.status-modal{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.45);
+
+    display:none;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.status-modal.active{
+    display:flex;
+}
+
+/* ================= MODAL BOX ================= */
+
+.status-modal-content{
+
+    width:95%;
+    max-width:420px;
+
+    background:#fff;
+    border-radius:20px;
+
+    overflow:hidden;
+
+    animation:popup .25s ease;
+
+    box-shadow:0 20px 40px rgba(0,0,0,.25);
+
+}
+
+/* ================= HEADER ================= */
+
+.status-modal-header{
+
+    height:65px;
+
+    background:linear-gradient(135deg,#19c1db,#32d4d4);
+
+    color:#fff;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:0 20px;
+
+}
+
+.status-modal-header h2{
+
+    font-size:20px;
+
+    font-weight:600;
+
+}
+
+.status-modal-header button{
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.status-modal-header button:hover{
+
+    transform:rotate(90deg);
+
+}
+
+/* ================= PREVIEW ================= */
+
+.status-preview{
+
+    width:100%;
+
+    height:240px;
+
+    background:#edf4ff;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    border-bottom:1px solid #e7e7e7;
+
+}
+
+.status-preview img{
+
+    max-width:100%;
+
+    max-height:100%;
+
+    object-fit:contain;
+
+}
+
+/* ================= FORM ================= */
+
+.status-modal form{
+
+    padding:20px;
+
+}
+
+/* ================= UPLOAD BUTTON ================= */
+
+.upload-btn{
+
+    width:100%;
+
+    height:50px;
+
+    background:#159ea7;
+
+    color:white;
+
+    border-radius:12px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    margin-bottom:18px;
+
+    transition:.25s;
+
+}
+
+.upload-btn:hover{
+
+    background:#15a0af;
+
+}
+
+/* ================= TEXTAREA ================= */
+
+.status-modal textarea{
+
+    width:100%;
+
+    height:110px;
+
+    resize:none;
+
+    border:1px solid #d9d9d9;
+
+    border-radius:12px;
+
+    padding:14px;
+
+    font-size:15px;
+
+    outline:none;
+
+    margin-bottom:20px;
+
+}
+
+.status-modal textarea:focus{
+
+    border-color:#21c9e3;
+
+}
+
+/* ================= BUTTONS ================= */
+
+.status-actions{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+}
+
+.post-btn{
+
+    background:#21b6d1;
+
+    color:white;
+
+    border:none;
+
+    border-radius:12px;
+
+    padding:12px 24px;
+
+    cursor:pointer;
+
+    display:flex;
+
+    align-items:center;
+
+    gap:8px;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.post-btn:hover{
+
+    background:#1ad4d4;
+
+    transform:translateY(-2px);
+
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:430px){
+
+    .status-modal-content{
+
+        width:100%;
+        height:100%;
+        border-radius:0;
+
+    }
+
+    .status-preview{
+
+        height:300px;
+
+    }
+
+}

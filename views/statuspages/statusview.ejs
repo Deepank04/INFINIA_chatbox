@@ -1,0 +1,64 @@
+
+<div class="status-view">
+
+    <!-- Progress Bar -->
+    <div class="status-progress">
+        <div class="progress"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="status-header">
+
+        <button class="back-btn" onclick="closeStatus()">
+            <i class="fa-solid fa-arrow-left"></i>
+        </button>
+
+        <img
+            src="data:<%= status.user.imageType %>;base64,<%= status.user.profilePic %>"
+            class="viewer-profile"
+            alt="Profile">
+
+        <div class="viewer-info">
+            <h3><%= status.user.fullname %></h3>
+            <small><%= new Date(status.createdAt).toLocaleString() %></small>
+        </div>
+
+    </div>
+
+    <div class="status-body">
+
+        <% if(status.image){ %>
+            <img
+                src="data:<%= status.imageType %>;base64,<%= status.image %>"
+                class="status-image"
+                alt="Status">
+        <% } %>
+
+        <% if(status.text){ %>
+            <div class="status-text">
+                <p><%= status.text %></p>
+            </div>
+        <% } %>
+
+    </div>
+
+    <% if(status.user._id.toString() === currentUser._id.toString()) { %>
+
+    <div class="status-footer">
+
+        <div class="status-views">
+            <i class="fa-solid fa-eye"></i>
+            <span><%= status.viewers.length %> Views</span>
+        </div>
+
+<button class="delete-status-btn"
+        data-id="<%= status._id %>">
+    <i class="fa-solid fa-trash"></i>
+</button>
+
+    </div>
+
+    <% } %>
+
+</div>
+

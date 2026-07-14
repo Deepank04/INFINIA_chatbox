@@ -1,0 +1,192 @@
+.status-view{
+    position:fixed;
+    inset:0;
+    background:#000;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    z-index:9999;
+}
+
+.status-progress{
+    width:100%;
+    height:4px;
+    background:rgba(255,255,255,.25);
+}
+
+.progress{
+    height:100%;
+    width:100%;
+    background:#fff;
+    animation:progress 10s linear forwards;
+}
+
+@keyframes progress{
+
+from{
+    width:100%;
+}
+
+to{
+    width:0%;
+}
+
+}
+
+.status-header{
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    padding:18px;
+
+    position:absolute;
+    width:100%;
+    top:5px;
+    left:0;
+
+    z-index:2;
+}
+
+.back-btn{
+
+    background:none;
+    border:none;
+    color:white;
+    font-size:22px;
+    cursor:pointer;
+}
+
+.viewer-profile{
+
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+}
+
+.viewer-info h3{
+
+    font-size:16px;
+    margin-bottom:3px;
+}
+
+.viewer-info small{
+
+    opacity:.8;
+}
+
+.status-body{
+
+    flex:1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    padding:20px;
+}
+
+.status-image{
+
+    width:100%;
+    max-width:420px;
+
+    border-radius:12px;
+
+    object-fit:contain;
+
+    max-height:70vh;
+}
+
+.status-text{
+
+    margin-top:20px;
+
+    font-size:18px;
+
+    text-align:center;
+
+    line-height:1.6;
+}
+
+.status-viewer-overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    background:#000;
+
+    z-index:9999;
+
+    display:none;
+
+    overflow:hidden;
+
+}
+
+.status-viewer-overlay.active{
+
+    display:block;
+
+}
+
+.back-btn{
+
+    background:none;
+    border:none;
+    color:#fff;
+    font-size:22px;
+    cursor:pointer;
+
+    position:relative;
+    z-index:10000;
+
+}
+
+.status-footer{
+    position:absolute;
+    bottom:20px;
+    left:20px;
+    right:20px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    color:#fff;
+    z-index:10;
+}
+
+.status-views{
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:15px;
+    font-weight:500;
+}
+
+.delete-status-btn{
+    width:42px;
+    height:42px;
+
+    border:none;
+    border-radius:50%;
+
+    background:rgba(255,255,255,.2);
+    color:#fff;
+
+    cursor:pointer;
+    transition:.3s;
+}
+
+.delete-status-btn:hover{
+    background:#ef4444;
+}

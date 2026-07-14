@@ -1,12 +1,17 @@
 const express = require('express');
 const route = express.Router();
+
 const usermodel = require('../models/user');
+const statusmodel = require('../models/status');
 
 const bcrypt = require('bcrypt');
 const cookieparser = require('cookie-parser');
 const jwt = require('jsonwebtoken');
 
 const isLogged = require('../controller/middleware');
+
+
+
 route.get('/register',(req,res)=>{
   res.render("loginpages/register");
 })
@@ -38,7 +43,7 @@ route.post('/register',async (req,res)=>{
 
   req.flash("success","Account Created successfully");
 
-  res.redirect("/user");
+  res.redirect("/message/dashboard");
 });
 
 
@@ -55,13 +60,13 @@ let user = await usermodel.findOne({email:email});
        
 if (!user) {
     req.flash("error","Invalid user");
-    return res.redirect("/user");
+    res.redirect("/message/dashboard");
 }
    
     const ismatch = await bcrypt.compare(password,user.password);
     if(!ismatch){
      req.flash("error","Invalid Password");
-      return res.redirect("/user");
+      res.redirect("/message/dashboard");
     }
  
   
@@ -82,7 +87,7 @@ req.session.save(err => {
 
   
   req.flash("success","Login successfully");
-  res.redirect("/index/profile");
+  res.redirect("/message/dashboard");
 });
 
 });
@@ -94,7 +99,7 @@ route.get("/logout", (req, res) => {
 
     req.flash("success", "Logout Successfully");
 
-        res.redirect("/user");
+        res.redirect("/message/dashboard");
 });
 
 
@@ -129,6 +134,7 @@ route.get('/profilepic/:id',isLogged,async (req,res)=>{
 
 
 const upload = require("../config/multer");
+const session = require('express-session');
 
 route.post("/profilepic/upload/:id",isLogged,upload.single("profilePic"),async (req, res) => {
 
@@ -147,9 +153,11 @@ route.post("/profilepic/upload/:id",isLogged,upload.single("profilePic"),async (
     }
 );
 
-route.get("/status",(req,res)=>{
-    res.render("indexpages/status");
-})
+
+
+
+
+
 module.exports = route;
 
 

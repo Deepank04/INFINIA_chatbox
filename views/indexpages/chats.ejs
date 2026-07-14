@@ -1,155 +1,189 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chats</title>
-
-    <link rel="stylesheet" href="/stylesheets/indexpages/chats.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600&display=swap" rel="stylesheet">
-</head>
-<body>
-
 <div class="container">
 
+
     <!-- Header -->
-<header class="header">
+    <header class="header">
 
-    <div class="brand">
-        INFINIA
-    </div>
-
-    <div class="icons">
-        <i class="fa-solid fa-pen-to-square"></i>
-    </div>
-
-</header>
-
-<!-- Search -->
-
-<div class="search-box">
-
-    <i class="fa-solid fa-magnifying-glass"></i>
-
-    <input
-        type="text"
-        placeholder="Search..."
-        id="searchUser"
-    >
-
-</div>
-<div id="searchResults"></div>
-    <!-- Tabs -->
-
-    <div class="tabs">
-
-        <button class="active">All</button>
-
-        <button>Unread</button>
-
-        <button>Community</button>
-
-    </div>
-
-    <!-- Chat List -->
-
-    <div class="chat-list">
-
-        <% if(chatList.length === 0){ %>
-
-        <div class="empty-chat">
-
-            <i class="fa-solid fa-comments"></i>
-
-            <h2>No Chats Yet</h2>
-
-            <p>Start chatting with your friends.</p>
-
+        <div class="brand">
+            INFINIA
         </div>
 
-        <% } else { %>
-
-            <% chatList.forEach(chat=>{ %>
-
-<div
-    class="chat-card"
-    data-user="<%= chat.user._id %>"
-    onclick="window.location='/message/chat/<%= chat.user._id %>'"
->
-
-        <div class="profile-image" >
-            <% if(!chat.user.profilePic){ %>
-                <h3><%= chat.user.username[0].toUpperCase() %></h3>
-            <% } else{ %>
-          <img src="data:<%= chat.user.imageType %>;base64,<%= chat.user.profilePic %>" alt="Profile">
-            <% } %>
-            
+        <div class="icons">
+            <i class="fa-solid fa-pen-to-square"></i>
         </div>
 
-                <div class="chat-info">
+    </header>
 
-                    <h3><%= chat.user.username %></h3>
 
-                <p class="last-message">
-                  <%= chat.lastMessage %>
-                  </p>
 
-                </div>
+    <!-- Chat Page -->
+    <div class="chat-page">
 
-                <div class="chat-right">
 
-                    <span>
+        <!-- Fixed Search + Tabs -->
+        <div class="chat-top">
 
-                        <%= new Date(chat.time).toLocaleTimeString([],{
 
-                        hour:'2-digit',
+            <div class="search-box">
 
-                        minute:'2-digit'
+                <i class="fa-solid fa-magnifying-glass"></i>
 
-                        }) %>
-
-                    </span>
-
-<% if(chat.unreadCount > 0){ %>
-    <div class="badge"><%= chat.unreadCount %></div>
-<% } %>
-
-                </div>
+                <input
+                    type="text"
+                    placeholder="Search..."
+                    id="searchUser"
+                >
 
             </div>
 
-            <% }) %>
 
-        <% } %>
+            <div id="searchResults"></div>
+
+
+
+            <!-- Tabs -->
+            <div class="tabs">
+
+                <button class="active">
+                    All
+                </button>
+
+                <button>
+                    Unread
+                </button>
+
+                <button>
+                    Community
+                </button>
+
+            </div>
+
+
+        </div>
+        <!-- END chat-top -->
+
+
+
+
+        <!-- ONLY THIS AREA SCROLLS -->
+        <div class="chat-list">
+
+
+            <% if(chatList.length === 0){ %>
+
+
+                <div class="empty-chat">
+
+                    <i class="fa-solid fa-comments"></i>
+
+                    <h2>No Chats Yet</h2>
+
+                    <p>
+                        Start chatting with your friends.
+                    </p>
+
+                </div>
+
+
+            <% } else { %>
+
+
+
+                <% chatList.forEach(chat=>{ %>
+
+
+                    <div
+                        class="chat-card"
+                        data-user="<%= chat.user._id %>"
+                        onclick="window.location='/message/chat/<%= chat.user._id %>'"
+                    >
+
+
+                        <div class="profile-image">
+
+                            <% if(!chat.user.profilePic){ %>
+
+                                <h3>
+                                    <%= chat.user.username[0].toUpperCase() %>
+                                </h3>
+
+                            <% } else { %>
+
+                                <img 
+                                src="data:<%= chat.user.imageType %>;base64,<%= chat.user.profilePic %>"
+                                alt="Profile">
+
+                            <% } %>
+
+
+                        </div>
+
+
+
+                        <div class="chat-info">
+
+                            <h3>
+                                <%= chat.user.username %>
+                            </h3>
+
+
+                            <p class="last-message">
+                                <%= chat.lastMessage %>
+                            </p>
+
+
+                        </div>
+
+
+
+                        <div class="chat-right">
+
+
+                            <span>
+
+                                <%= new Date(chat.time).toLocaleTimeString([],{
+                                    hour:'2-digit',
+                                    minute:'2-digit'
+                                }) %>
+
+                            </span>
+
+
+
+                            <% if(chat.unreadCount > 0){ %>
+
+                                <div class="badge">
+                                    <%= chat.unreadCount %>
+                                </div>
+
+                            <% } %>
+
+
+                        </div>
+
+
+
+                    </div>
+
+
+                <% }) %>
+
+
+
+            <% } %>
+
+
+
+        </div>
+        <!-- END chat-list -->
+
 
     </div>
+    <!-- END chat-page -->
 
-    <!-- Bottom Navigation -->
-
-    <nav class="bottom-nav">
-
-        <a href="/index/chats" class="active">
-            <i class="fa-solid fa-comments"></i>
-            <span>Chats</span>
-        </a>
-
-        <a href="/user/status">
-            <i class="fa-solid fa-users"></i>
-            <span>Status</span>
-        </a>
-
-        <a href="/index/profile">
-            <i class="fa-solid fa-user"></i>
-            <span>Profile</span>
-        </a>
-
-    </nav>
 
 </div>
-
+<!-- END container -->
 
 
 <script src="/socket.io/socket.io.js"></script>
@@ -343,7 +377,3 @@ delete card.dataset.isTyping;
 
 });
 </script>
-
-<%- include("../partials/notification") %>
-</body>
-</html>

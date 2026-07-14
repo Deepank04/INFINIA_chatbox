@@ -1,0 +1,280 @@
+
+<div class="status-container">
+
+    <!-- Header -->
+    <header class="header">
+
+        <div class="brand">
+            INFINIA
+        </div>
+
+        <div class="icons">
+            <i class="fa-solid fa-pen-to-square openStatusUpdate"></i>
+        </div>
+
+    </header>
+
+    <!-- My Status -->
+
+    <div class="my-status openStatusUpdate">
+
+        <div class="profile">
+
+            <img
+                src="data:<%= user.imageType %>;base64,<%= user.profilePic %>"
+                alt="Profile">
+
+            <span class="plus">
+                <i class="fa-solid fa-plus"></i>
+            </span>
+
+        </div>
+
+        <div class="status-info">
+
+            <h3>Your Status</h3>
+
+            <p>Tap to add status update</p>
+
+        </div>
+
+    </div>
+
+    <!-- Recent Updates -->
+
+    <h4 class="section-title">Recent Updates</h4>
+
+    <div class="status-list">
+
+        <% if (statuses.length === 0) { %>
+
+            <p class="no-status">No status updates yet.</p>
+
+        <% } else { %>
+
+            <% statuses.forEach(status => { %>
+
+<div class="status-card openStatus"
+     data-id="<%= status._id %>">
+
+    <img
+        src="data:<%= status.user.imageType %>;base64,<%= status.user.profilePic %>"
+        class="status-avatar">
+
+    <div class="status-details">
+
+        <h3><%= status.user.fullname %></h3>
+
+        <p><%= new Date(status.createdAt).toLocaleString() %></p>
+
+        <% if(status.text){ %>
+            <small><%= status.text %></small>
+        <% } %>
+        
+
+    </div>
+
+</div>
+
+            <% }) %>
+
+        <% } %>
+
+    </div>
+
+</div>
+
+<!-- Status Viewer Overlay -->
+
+<div id="statusViewer" class="status-viewer-overlay">
+
+    <div id="statusViewerContent"></div>
+
+</div>
+
+<!-- Status Upload Modal -->
+
+
+
+
+<script>
+
+document.addEventListener("click", async (e) => {
+
+    const card = e.target.closest(".openStatus");
+
+    if (!card) return;
+
+    const id = card.dataset.id;
+
+   
+        const response = await fetch("/status/view/" + id);
+
+        const html = await response.text();
+
+
+        const content = document.getElementById("statusViewerContent");
+
+        content.innerHTML = html;
+
+
+        document.getElementById("statusViewer").classList.add("active");
+
+
+
+
+        // delete button
+        const deleteBtn = content.querySelector(".delete-status-btn");
+
+
+       
+
+
+        if(deleteBtn){
+
+            deleteBtn.addEventListener("click", async ()=>{
+
+
+                const statusId = deleteBtn.dataset.id;
+
+
+               
+
+
+                if(!confirm("Delete this status?")) return;
+
+
+
+closeStatus();
+
+const res = await fetch("/status/delete/" + statusId,{
+    method:"DELETE"
+});
+
+                
+
+
+if(res.ok){
+
+    closeStatus();
+
+}
+                else{
+
+                    alert("Delete failed");
+
+                }
+
+
+            });
+
+        }
+
+
+    });
+
+
+
+function closeStatus(){
+
+    const viewer = document.getElementById("statusViewer");
+
+    const content = document.getElementById("statusViewerContent");
+
+
+    content.innerHTML = "";
+
+    viewer.classList.remove("active");
+
+
+}
+
+</script>
+
+<script>
+
+socket.on("statusCreated", (status) => {
+
+    const list = document.querySelector(".status-list");
+
+    const noStatus = document.querySelector(".no-status");
+
+    if (noStatus) {
+        noStatus.remove();
+    }
+
+    const card = document.createElement("div");
+
+    card.className = "status-card openStatus";
+
+    card.dataset.id = status._id;
+
+    const text = status.text
+        ? `<small>${status.text}</small>`
+        : "";
+
+    card.innerHTML = `
+        <img
+            src="data:${status.user.imageType};base64,${status.user.profilePic}"
+            class="status-avatar">
+
+        <div class="status-details">
+
+            <h3>${status.user.fullname}</h3>
+
+            <p>${new Date(status.createdAt).toLocaleString()}</p>
+
+            ${text}
+
+        </div>
+    `;
+
+    list.prepend(card);
+
+});
+
+socket.on("statusDeleted", (statusId) => {
+
+    document
+        .querySelector(`[data-id="${statusId}"]`)
+        ?.remove();
+
+});
+
+</script>
+
+<script>
+document.querySelectorAll(".openStatusUpdate").forEach(btn => {
+
+    btn.addEventListener("click", () => {
+
+        
+
+        const modal = document.getElementById("statusModal");
+
+       
+
+        if (modal) {
+            modal.classList.add("active");
+        } else {
+            console.log("statusModal not found");
+        }
+
+    });
+
+});
+
+document.addEventListener("click", (e) => {
+
+    const closeBtn = e.target.closest("#closeStatus");
+
+    if (!closeBtn) return;
+
+    const modal = document.getElementById("statusModal");
+
+    if (modal) {
+        modal.classList.remove("active");
+    }
+
+});
+</script>

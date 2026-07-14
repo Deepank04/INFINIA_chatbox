@@ -78,21 +78,33 @@ body{
     color:#fff;
 }
 
-.back-btn{
-    color:#fff;
-    text-decoration:none;
-    font-size:20px;
-    width:40px;
-    height:40px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    border-radius:50%;
-    transition:.2s;
+.back-btn {
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    color: #222;
+    font-size: 20px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition: background 0.2s ease, transform 0.15s ease;
 }
 
-.back-btn:hover{
-    background:rgba(255,255,255,.15);
+.back-btn:hover {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+.back-btn:active {
+    transform: scale(0.92);
+}
+
+.back-btn i {
+    pointer-events: none;
 }
 
 .chat-header img{

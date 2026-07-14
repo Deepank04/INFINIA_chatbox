@@ -1,0 +1,254 @@
+/* ================= STATUS CONTAINER ================= */
+
+.status-container{
+    width:100%;
+    height:100%;
+    padding:20px;
+    overflow-y:auto;
+    background:#f7faff;
+}
+
+.status-container::-webkit-scrollbar{
+    width:5px;
+}
+
+.status-container::-webkit-scrollbar-thumb{
+    background:#bfd6ff;
+    border-radius:20px;
+}
+
+/* ================= MY STATUS ================= */
+
+.my-status{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    border-radius:18px;
+    padding:16px;
+    box-shadow:0 5px 15px rgba(0,0,0,.06);
+    cursor:pointer;
+    transition:.25s;
+    margin-bottom:25px;
+}
+
+.my-status:hover{
+    transform:translateY(-3px);
+}
+
+.profile{
+    position:relative;
+    flex-shrink:0;
+}
+.status-viewer-overlay{
+    transition: .2s ease;
+}
+
+.profile img{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #1dbdb5;
+}
+
+.plus{
+    position:absolute;
+    right:-3px;
+    bottom:-3px;
+    width:24px;
+    height:24px;
+    background:#2bd3c5;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    border:2px solid white;
+    font-size:11px;
+}
+
+.status-info{
+    margin-left:18px;
+}
+
+.status-info h3{
+    font-size:19px;
+    color:#222;
+    margin-bottom:4px;
+}
+
+.status-info p{
+    font-size:14px;
+    color:#666;
+}
+
+/* ================= SECTION TITLE ================= */
+
+.section-title{
+    font-size:15px;
+    font-weight:600;
+    color:#2fd2de;
+    margin:10px 0 15px;
+    padding-left:5px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+}
+
+/* ================= STATUS LIST ================= */
+
+.status-list{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+/* ================= STATUS CARD ================= */
+
+.status-card{
+    display:flex;
+    align-items:center;
+    background:#fff;
+    padding:14px;
+    border-radius:18px;
+    box-shadow:0 5px 15px rgba(0,0,0,.05);
+    transition:.3s;
+    cursor:pointer;
+}
+
+.status-card:hover{
+    transform:translateX(5px);
+    background:#eef5ff;
+}
+
+.status-avatar{
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid #22c55e;
+    flex-shrink:0;
+}
+
+.status-details{
+    margin-left:15px;
+    flex:1;
+}
+
+.status-details h3{
+    font-size:17px;
+    color:#222;
+    font-weight:600;
+}
+
+.status-details p{
+    margin-top:4px;
+    font-size:13px;
+    color:#777;
+}
+
+/* ================= UNSEEN STATUS ================= */
+
+.unseen .status-avatar{
+    border:3px solid #22c55e;
+}
+
+/* ================= VIEWED STATUS ================= */
+
+.viewed .status-avatar{
+    border:3px solid #bfbfbf;
+}
+
+/* ================= EMPTY ================= */
+
+.empty-status{
+    text-align:center;
+    padding:40px 15px;
+    color:#8c8c8c;
+    font-size:15px;
+}
+
+/* ================= SCROLLBAR ================= */
+
+.status-container::-webkit-scrollbar{
+    width:6px;
+}
+
+.status-container::-webkit-scrollbar-thumb{
+    background:#c8d7ff;
+    border-radius:30px;
+}
+
+.status-container::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes fadeIn{
+
+    from{
+        opacity:0;
+        transform:translateY(10px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.status-card,
+.my-status{
+    animation:fadeIn .35s ease;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:430px){
+
+    .status-container{
+        padding:15px;
+    }
+
+    .my-status{
+        padding:14px;
+    }
+
+    .profile img{
+        width:58px;
+        height:58px;
+    }
+
+    .status-avatar{
+        width:54px;
+        height:54px;
+    }
+
+    .status-info h3{
+        font-size:17px;
+    }
+
+    .status-details h3{
+        font-size:16px;
+    }
+
+}
+
+.status-modal{
+    position:fixed;
+    inset:0;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    background:rgba(0,0,0,.45);
+
+    z-index:9999;
+}
+
+.status-modal.active{
+    display:flex;
+}

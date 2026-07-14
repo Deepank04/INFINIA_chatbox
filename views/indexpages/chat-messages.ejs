@@ -12,9 +12,9 @@
 <div class="chat-container">
 
 <div class="chat-header">
-    <a href="/index/chats" class="back-btn">
-        <i class="fa-solid fa-arrow-left">←</i>
-    </a>
+<button class="back-btn" onclick="closeChat()">
+    <i class="fa-solid fa-arrow-left">⟵</i>
+</button>
         <div class="profile-image">
             <% if(!otherUser.profilePic){ %>
                 <h3><%= otherUser.username[0].toUpperCase() %></h3>
@@ -140,6 +140,12 @@ socket.emit("mark-chat-seen", {
 // ==============================
 socket.on("receive-message", (msg) => {
 
+        if (
+        String(msg.sender) !== receiverId &&
+        String(msg.receiver) !== receiverId
+    ) {
+        return;
+    }
     const existing = document.querySelector(
         `[data-id="${msg._id}"]`
     );
@@ -374,7 +380,13 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 
+<script>
 
+function closeChat() {
+    window.location.href = "/message/dashboard";
+}
+
+</script>
 
 </body>
 </html>

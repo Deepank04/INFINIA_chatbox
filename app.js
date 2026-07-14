@@ -66,7 +66,9 @@ app.get("/", (req, res) => {
 const userroute = require('./routes/userroute');
 const messageroute = require('./routes/messsageroute');
 const indexroute = require('./routes/indexroute');
+const statusroute = require('./routes/status');
 
+app.use("/status",statusroute);
 app.use("/index",indexroute);
 app.use("/user",userroute);
 app.use('/message',messageroute);
@@ -78,7 +80,7 @@ const server = http.createServer(app);
 
 const { Server } = require("socket.io");
 const io = new Server(server);
-
+app.set("io", io);
 const onlineUsers = new Map();
 
 
