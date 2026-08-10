@@ -241,6 +241,21 @@ body{
 
 }
 
+.profile-letter {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #333;
+    color: white;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
 
 
 .search-user{

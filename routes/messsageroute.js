@@ -45,9 +45,7 @@ route.get("/chat/:id",isLogged, async (req, res) => {
 
 
 
-route.get('/',isLogged ,(req,res)=>{
-    res.send("kkkbkhhkagg");
-})
+
 
 
 route.get("/dashboard" ,isLogged ,  async (req, res) => {

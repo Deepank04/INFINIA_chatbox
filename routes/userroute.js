@@ -149,7 +149,7 @@ route.post("/profilepic/upload/:id",isLogged,upload.single("profilePic"),async (
             imageType: req.file.mimetype
         });
 
-       res.redirect(`/user/profilepic/${req.params.id}`);
+       res.redirect("/user/profilepic/"+req.params.id);
     }
 );
 

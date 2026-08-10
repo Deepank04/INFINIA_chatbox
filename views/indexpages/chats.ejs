@@ -219,29 +219,28 @@ results.style.display = "block";
 
 
 users.forEach(user => {
-   const imageSrc = user.profilePic
-        ? `data:${user.imageType};base64,${user.profilePic}`
-        : "/images/default.png";
+
+    const profileHTML = user.profilePic
+        ? `<img src="data:${user.imageType};base64,${user.profilePic}" alt="Profile">`
+        : `<div class="profile-letter">
+                ${user.username.charAt(0).toUpperCase()}
+           </div>`;
+
     results.innerHTML += `
-        <div class="search-user" onclick="openChat('${user._id}')">
+        <div class="search-user"
+             onclick="window.location='/message/chat/${user._id}'">
 
-            <img src="${imageSrc}">
+            ${profileHTML}
 
-
-            <div class="search-user-info">
-                <h4>${user.fullname}</h4>
-                <p>@${user.username}</p>
+            <div class="user-name">
+                ${user.username}
             </div>
-
-            <i class="fa-solid fa-chevron-right"></i>
 
         </div>
     `;
-
 });
 
 });
-
 function openChat(userId){
 
     window.location.href = "/message/chat/" + userId;
